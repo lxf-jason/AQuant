@@ -434,7 +434,7 @@ if not run_btn:
     st.info("👈 在左侧设置参数后点击「开始分析」")
     st.markdown("---")
     st.markdown("### 内置策略一览")
-    cols = st.columns(4)
+    cols = st.columns(5)
     descs = {
         "ma_cross": ("双均线交叉", "金叉买入·死叉卖出", "经典趋势跟踪，参数少稳定性好"),
         "macd": ("MACD + RSI过滤", "金叉确认+超买回避", "避免追高，适合震荡上行"),
@@ -446,8 +446,8 @@ if not run_btn:
         "triple_ma": ("三均线排列", "多头排列买入·死叉卖出", "三均线确认趋势方向"),
         "volume_break": ("量价突破", "放量突破买·缩量跌破卖", "量价配合，确认突破有效性"),
     }
-    for i, (k, (title, desc, tip)) in enumerate(descs.items()):
-        with cols[i]:
+    for i, (k, (title, desc, tip)) in enumerate(list(descs.items())[:5]):
+        with cols[i % 5]:
             st.markdown(f"**{title}**")
             st.caption(desc)
             st.caption(f"_{tip}_")
